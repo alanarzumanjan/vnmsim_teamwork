@@ -1,0 +1,21 @@
+LOD #1          // R = 1 (accumulates X^k mod N)
+STO R
+LOD E           // K = E (how many multiplications are left)
+STO K
+LOD K           // 59: loop start - check counter
+JMZ 74          // K = 0 -> all E multiplications done, exit loop
+LOD R           // ACC = R
+MUL X           // ACC = R * X
+STO T0          // T0 = a = R * X
+DIV N           // ACC = a div N (integer part)
+MUL N           // ACC = (a div N) * N
+STO T1          // T1 = largest multiple of N <= a
+LOD T0
+SUB T1          // ACC = a - (a div N) * N = a mod N
+STO R           // R = (R * X) mod N - keeps numbers small
+LOD K
+SUB #1          // K = K - 1
+STO K
+JMP 59          // next iteration
+LOD R           // 74: loop exit, R = X^E mod N
+STO C           // C = ciphertext; fall through to decryption at 85

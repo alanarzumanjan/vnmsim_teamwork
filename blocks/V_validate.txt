@@ -1,0 +1,10 @@
+LOD X           // ACC = X (message)
+ADD #1000       // shift by 1000: if -1000 < X < 0 the result is 1..999
+DIV #1000       // integer division: 0 if X < 0, at least 1 if X >= 0
+JMZ 116         // X < 0 -> error handler (Z = -1)
+LOD N           // ACC = N (modulus from key generation)
+SUB #1          // ACC = N - 1
+SUB X           // d = N - 1 - X, negative exactly when X >= N
+ADD #1000       // same sign trick as above
+DIV #1000       // 0 if d < 0 (X >= N), at least 1 otherwise
+JMZ 116         // X >= N -> error handler (Z = -1); else fall through to 55

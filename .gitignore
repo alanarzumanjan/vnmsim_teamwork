@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+~$*.docx
+
+# build output (final copy goes to repo root via --release)
+build/

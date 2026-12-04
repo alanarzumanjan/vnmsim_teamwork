@@ -1,6 +1,6 @@
 # Tests
 
-Screenshots of the final tests (Sofiia): `members/sonja/screenshots/T1_before.png`, `T1_after.png`, … `T8_after.png`. Block-level screenshots are in each member's folder: `members/<name>/screenshots/`.
+Screenshots of the final tests (Sonja): `members/sonja/screenshots/T1_before.png`, `T1_after.png`, … `T8_after.png`. Block-level screenshots are in each member's folder: `members/<name>/screenshots/`.
 
 ## Full program
 

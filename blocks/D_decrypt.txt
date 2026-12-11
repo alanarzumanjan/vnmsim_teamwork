@@ -1,0 +1,21 @@
+LOD #1          // R = 1 (accumulates C^k mod N)
+STO R           // store R
+LOD D           // K = D (how many multiplications are left)
+STO K           // store the counter K
+LOD K           // 89: loop start - check counter
+JMZ 104         // K = 0 -> all D multiplications done, exit loop
+LOD R           // ACC = R
+MUL C           // ACC = R * C
+STO T0          // T0 = a = R * C
+DIV N           // ACC = a div N (integer part)
+MUL N           // ACC = (a div N) * N
+STO T1          // T1 = largest multiple of N <= a
+LOD T0          // ACC = a
+SUB T1          // ACC = a - (a div N) * N = a mod N
+STO R           // R = (R * C) mod N - keeps numbers small
+LOD K           // ACC = K
+SUB #1          // K = K - 1
+STO K           // store the new counter
+JMP 89          // next iteration
+LOD R           // 104: loop exit, R = C^D mod N
+STO Z           // Z = decrypted message; fall through to HLT at 115

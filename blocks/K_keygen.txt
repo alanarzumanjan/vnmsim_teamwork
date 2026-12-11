@@ -1,28 +1,28 @@
 LOD P           // 5: N = P * Q
-MUL Q
-STO N
+MUL Q           // ACC = P * Q
+STO N           // store the modulus N
 LOD P           // T0 = P - 1
-SUB #1
-STO T0
+SUB #1          // ACC = P - 1
+STO T0          // T0 = P - 1
 LOD Q           // ACC = Q - 1
-SUB #1
+SUB #1          // ACC = Q - 1
 MUL T0          // F = (P - 1) * (Q - 1)
-STO F
+STO F           // store F
 LOD #1          // D = 1 (search counter and, at the end, the key itself)
-STO D
+STO D           // store D
 LOD E           // 17: loop start - a = E * D
-MUL D
+MUL D           // ACC = E * D
 STO T0          // T0 = a
 DIV F           // ACC = a div F
 MUL F           // ACC = (a div F) * F
-STO T1
-LOD T0
+STO T1          // T1 = largest multiple of F <= a
+LOD T0          // ACC = a
 SUB T1          // ACC = a mod F
 SUB #1          // ACC = (E * D) mod F - 1
 JMZ 40          // = 0 -> D is the private key, go to validation
-LOD D
+LOD D           // ACC = D
 ADD #1          // D = D + 1
-STO D
+STO D           // store the new D
 SUB F           // ACC = D - F
 JMZ 119         // D reached F -> no key for this E (Z = -2)
 JMP 17          // try the next D

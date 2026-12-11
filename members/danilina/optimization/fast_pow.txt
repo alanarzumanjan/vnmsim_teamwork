@@ -6,7 +6,7 @@ STO B
 LOD E           // K = E (exponent, halved every pass)
 STO K
 LOD K           // 7: loop start
-JMZ 36          // K = 0 -> done
+JMZ 35          // K = 0 -> done (HLT at line 35)
 DIV #2
 STO H           // H = K div 2
 MUL #2
@@ -33,4 +33,4 @@ STO B
 LOD H           // K = H
 STO K
 JMP 7
-HLT             // 36
+HLT             // 35

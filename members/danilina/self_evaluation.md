@@ -46,9 +46,4 @@ My part: key-generation block (lines 5–39), step-limit measurement, square-and
 
 **What would I do differently next time?** Write the loop myself first and use the LLM only to review it and to build the emulator for testing.
 
----
 
-## Next steps
-
-- Implement the extended Euclidean algorithm in vnmsim myself.
-- Rework the line map so square-and-multiply fits, and compare T-states in the real simulator.

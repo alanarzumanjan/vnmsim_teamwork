@@ -1,10 +1,4 @@
 # LLM co-development log — Danila Petrikovs
-
-**LLM used:** Claude 
-**My part:** key-generation block (lines 5–39), step-limit measurement, optimization, report sections.
-
-# LLM co-development log — Danila Petrikovs
-
 **LLM used:** Claude 
 **My part:** key-generation block (lines 5–39), step-limit measurement, optimization, report sections.
 

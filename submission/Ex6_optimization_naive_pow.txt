@@ -1,0 +1,23 @@
+// Naive loop (same algorithm as E_encrypt.txt): C = X^E mod N
+LOD #1
+STO R
+LOD E
+STO K
+LOD K           // 5: loop start
+JMZ 20
+LOD R
+MUL X
+STO T0
+DIV N
+MUL N
+STO T1
+LOD T0
+SUB T1
+STO R
+LOD K
+SUB #1
+STO K
+JMP 5
+LOD R           // 20
+STO C
+HLT

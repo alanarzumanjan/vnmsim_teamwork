@@ -1,0 +1,122 @@
+// RSA on vnmsim: keygen -> validate -> encrypt -> decrypt
+// IN:  P, Q (primes), E (public exponent), X (message)
+// OUT: N, F, D (keys), C (ciphertext), Z (= X on success)
+// Z = -1: X out of range 0..N-1   Z = -2: no D exists for this E
+// Team: SAD
+LOD P           // 5: N = P * Q
+MUL Q           // ACC = P * Q
+STO N           // store the modulus N
+LOD P           // T0 = P - 1
+SUB #1          // ACC = P - 1
+STO T0          // T0 = P - 1
+LOD Q           // ACC = Q - 1
+SUB #1          // ACC = Q - 1
+MUL T0          // F = (P - 1) * (Q - 1)
+STO F           // store F
+LOD #1          // D = 1 (search counter and, at the end, the key itself)
+STO D           // store D
+LOD E           // 17: loop start - a = E * D
+MUL D           // ACC = E * D
+STO T0          // T0 = a
+DIV F           // ACC = a div F
+MUL F           // ACC = (a div F) * F
+STO T1          // T1 = largest multiple of F <= a
+LOD T0          // ACC = a
+SUB T1          // ACC = a mod F
+SUB #1          // ACC = (E * D) mod F - 1
+JMZ 40          // = 0 -> D is the private key, go to validation
+LOD D           // ACC = D
+ADD #1          // D = D + 1
+STO D           // store the new D
+SUB F           // ACC = D - F
+JMZ 119         // D reached F -> no key for this E (Z = -2)
+JMP 17          // try the next D
+
+
+
+
+
+
+
+LOD X           // ACC = X (message)
+ADD #1000       // shift by 1000: if -1000 < X < 0 the result is 1..999
+DIV #1000       // integer division: 0 if X < 0, at least 1 if X >= 0
+JMZ 116         // X < 0 -> error handler (Z = -1)
+LOD N           // ACC = N (modulus from key generation)
+SUB #1          // ACC = N - 1
+SUB X           // d = N - 1 - X, negative exactly when X >= N
+ADD #1000       // same sign trick as above
+DIV #1000       // 0 if d < 0 (X >= N), at least 1 otherwise
+JMZ 116         // X >= N -> error handler (Z = -1); else fall through to 55
+
+
+
+
+
+LOD #1          // R = 1 (accumulates X^k mod N)
+STO R           // store R
+LOD E           // K = E (how many multiplications are left)
+STO K           // store the counter K
+LOD K           // 59: loop start - check counter
+JMZ 74          // K = 0 -> all E multiplications done, exit loop
+LOD R           // ACC = R
+MUL X           // ACC = R * X
+STO T0          // T0 = a = R * X
+DIV N           // ACC = a div N (integer part)
+MUL N           // ACC = (a div N) * N
+STO T1          // T1 = largest multiple of N <= a
+LOD T0          // ACC = a
+SUB T1          // ACC = a - (a div N) * N = a mod N
+STO R           // R = (R * X) mod N - keeps numbers small
+LOD K           // ACC = K
+SUB #1          // K = K - 1
+STO K           // store the new counter
+JMP 59          // next iteration
+LOD R           // 74: loop exit, R = X^E mod N
+STO C           // C = ciphertext; fall through to decryption at 85
+
+
+
+
+
+
+
+
+
+LOD #1          // R = 1 (accumulates C^k mod N)
+STO R           // store R
+LOD D           // K = D (how many multiplications are left)
+STO K           // store the counter K
+LOD K           // 89: loop start - check counter
+JMZ 104         // K = 0 -> all D multiplications done, exit loop
+LOD R           // ACC = R
+MUL C           // ACC = R * C
+STO T0          // T0 = a = R * C
+DIV N           // ACC = a div N (integer part)
+MUL N           // ACC = (a div N) * N
+STO T1          // T1 = largest multiple of N <= a
+LOD T0          // ACC = a
+SUB T1          // ACC = a - (a div N) * N = a mod N
+STO R           // R = (R * C) mod N - keeps numbers small
+LOD K           // ACC = K
+SUB #1          // K = K - 1
+STO K           // store the new counter
+JMP 89          // next iteration
+LOD R           // 104: loop exit, R = C^D mod N
+STO Z           // Z = decrypted message; fall through to HLT at 115
+
+
+
+
+
+
+
+
+
+HLT // success: Z == X
+LOD #-1 // error: X out of range
+STO Z
+HLT
+LOD #-2 // error: no private key D
+STO Z
+HLT

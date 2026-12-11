@@ -1,0 +1,36 @@
+// Square-and-multiply: C = X^E mod N  (experiment, standalone)
+LOD #1          // 1: C = 1 (result)
+STO C
+LOD X           // B = X (base, squared every pass)
+STO B
+LOD E           // K = E (exponent, halved every pass)
+STO K
+LOD K           // 7: loop start
+JMZ 35          // K = 0 -> done (HLT at line 35)
+DIV #2
+STO H           // H = K div 2
+MUL #2
+SUB K           // ACC = 2H - K = -(lowest bit of K)
+JMZ 23          // bit = 0 -> skip the multiplication
+LOD C           // C = (C * B) mod N
+MUL B
+STO T0
+DIV N
+MUL N
+STO T1
+LOD T0
+SUB T1
+STO C
+LOD B           // 23: B = (B * B) mod N
+MUL B
+STO T0
+DIV N
+MUL N
+STO T1
+LOD T0
+SUB T1
+STO B
+LOD H           // K = H
+STO K
+JMP 7
+HLT             // 35

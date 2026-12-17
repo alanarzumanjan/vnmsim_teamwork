@@ -1,0 +1,93 @@
+# LLM co-development log — Sonya
+
+**LLM used:** Claude · 
+**Shared session links:** NONE
+
+---
+
+## Entry 1 — 2026-12-17 — Understanding the assignment and RSA decryption
+
+**Phase:** brainstorming / design
+
+**Prompt (short):**
+> I explained that I was working on a VNMSim university assignment and asked Claude to help me understand the programming logic without writing the entire program for me. I then provided my existing code and the assignment requirements, explaining that my responsibility was the RSA decryption part.
+
+**LLM answer (short):**
+> Claude identified my code as an implementation of modular exponentiation: Z = C^D mod N. It explained how R2 stores the running result, K2 counts down from D, and the remaining variables are used to calculate the modulo operation.
+
+**What we did with it:** accepted — the explanation helped me understand how my code works and how it fits into the RSA process.
+
+**How we verified:** compared the explanation with the program structure and assignment requirements.
+
+**Verdict:** ✅ helpful
+
+**Evidence:** 
+
+---
+
+## Entry 2 — 2026-12-17 — Code review and possible improvements
+
+**Phase:** debugging
+
+**Prompt (short):**
+> I asked Claude to review my code and check the logic of arithmetic operations, division, powers and modulo. I also asked it to identify possible mistakes without rewriting the entire program.
+
+**LLM answer (short):**
+> Claude checked the existing operations and explained that the subtraction, multiplication, division and modulo calculations were correct under the simulator's integer division rules. It also pointed out that square root and addition were not part of my assigned task.
+
+**What we did with it:** accepted — I used the feedback to understand which parts of my program were already correct.
+
+**How we verified:** checked the operations in VNMSim and compared the expected results with the actual output.
+
+**Verdict:** ✅ helpful
+
+**Evidence:** 
+
+---
+
+## Entry 3 — 2026-12-17 — Testing modular exponentiation
+
+**Phase:** testing
+
+**Prompt (short):**
+> I asked Claude how to test my decryption program using the example from the assignment: P = 3, Q = 11, E = 3, X = 5, N = 33, D = 7 and C = 26.
+
+**LLM answer (short):**
+> Claude calculated the expected intermediate values of R2 during decryption: 26 → 16 → 20 → 25 → 23 → 4 → 5. The final result should be Z = 5, which matches the original X.
+
+**What we did with it:** accepted — used the example as a reference for testing the program.
+
+**How we verified:** ran the program in VNMSim using C = 26, D = 7 and N = 33 and checked the final result.
+
+**Verdict:** ✅ helpful
+
+**Evidence:** 
+
+---
+
+## Entry 4 — 2026-12-17 — Code optimization and additional tests
+
+**Phase:** optimization / testing
+
+**Prompt (short):**
+> I told Claude that my program seemed to work and asked whether there was anything I could improve or add.
+
+**LLM answer (short):**
+> Claude suggested checking the final result against X, reviewing potentially redundant instructions, testing additional cases such as D = 0 and D = 1, and adding comments explaining the purpose of temporary memory variables.
+
+**What we did with it:** partly accepted — the suggestions were useful for understanding possible improvements. I also considered additional test cases and documentation.
+
+**How we verified:** checked the suggested test cases and reviewed the instruction sequence in VNMSim.
+
+**Verdict:** ⚠️ partly helpful
+
+**Evidence:** 
+
+---
+
+## Summary
+
+- **Most helpful suggestion:** Explaining the modular exponentiation algorithm and providing intermediate values for the RSA decryption example.
+- **Worst / wrong suggestion:** Some optimization suggestions required additional checking because changing instructions could affect jump addresses.
+- **VNMSim-specific things the LLM did not know:** Claude initially needed clarification about the simulator and could not independently confirm all instruction behaviour in my specific version.
+- **Rating as co-developer (1–5) + why:** 4/5 — Claude helped me understand the algorithm, review my code and find useful test cases. However, I still had to check the results myself in VNMSim.

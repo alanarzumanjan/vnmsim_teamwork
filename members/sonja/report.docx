@@ -1,0 +1,121 @@
+# Report part — RSA Decryption — Sonya
+
+## Program Logic — RSA Decryption (lines 0–21)
+
+### Purpose
+
+The purpose of this block is to decrypt an RSA-encrypted message. It calculates the original message using the formula:
+
+**Z = C^D mod N**
+
+Here, C is the encrypted message, D is the private exponent and N is the RSA modulus. The result Z should match the original message X.
+
+### Input / output cells
+
+The program uses the following memory cells:
+
+| Cell | Purpose |
+|---|---|
+| C | Encrypted message (input) |
+| D | Private exponent (input) |
+| N | RSA modulus (input) |
+| R2 | Stores the current result |
+| K2 | Loop counter |
+| T2 | Temporary multiplication result |
+| U2 | Temporary value used for modulo calculation |
+| Z | Final decrypted message (output) |
+
+### Algorithm
+
+The program uses repeated multiplication and modulo operations to calculate the decrypted message.
+
+**Pseudocode:**
+
+1. Set R2 = 1.
+2. Copy D into K2.
+3. If K2 = 0, skip the loop.
+4. Calculate T2 = R2 × C.
+5. Calculate U2 = (T2 DIV N) × N.
+6. Calculate R2 = T2 − U2.
+7. Decrease K2 by 1.
+8. Repeat until K2 = 0.
+9. Store R2 in Z.
+
+**Implementation using VNMSim instructions:**
+
+- `LOD` loads a value into the accumulator.
+- `STO` saves the accumulator value in a memory cell.
+- `MUL` performs multiplication.
+- `DIV` calculates the integer quotient.
+- `SUB` performs subtraction.
+- `JMZ` checks whether the accumulator is zero and jumps if it is.
+- `JMP` returns execution to the beginning of the loop.
+- `HLT` stops the program.
+
+The modulo operation is implemented using:
+
+**T2 − (T2 DIV N) × N**
+
+The loop counter K2 is decreased after every iteration. JMZ checks when the counter reaches zero, and JMP repeats the loop.
+
+### Design decisions
+
+Repeated multiplication was chosen because the simulator has limited instructions and does not provide a direct power operation.
+
+The modulo operation is performed after every multiplication. This keeps the stored result smaller and prevents unnecessary growth of intermediate values.
+
+Temporary cells are used to preserve intermediate calculations because the simulator works with a single accumulator.
+
+### Edge cases
+
+- **D = 0:** The loop is skipped and the result is 1. This is correct for the RSA input conditions where N is greater than 1.
+- **C = 0:** For a positive exponent, the result becomes 0.
+- **D = 1:** The result is C mod N.
+- **Negative D:** Not supported because the loop counter would not reach zero.
+- **N = 0:** Not supported because division by zero is undefined. Valid RSA inputs prevent this case.
+
+### Code listing
+
+The standalone version of the block contains 22 instructions (numbered 0–21). The final line numbers must be updated after integration into the complete team program.
+
+[Insert the final code listing here with instruction numbers and comments.]
+
+---
+
+## Test results — RSA Decryption
+
+The program was tested using the example provided in the assignment.
+
+| Inputs | Expected | Result in VNMSim | Screenshots |
+|---|---|---|---|
+| C = 26, D = 7, N = 33 | Z = 5 | [Enter observed result] | test1_before / test1_after |
+| C = 26, D = 1, N = 33 | Z = 26 | [Enter observed result] | test2_before / test2_after |
+| C = 26, D = 0, N = 33 | Z = 1 | [Enter observed result] | test3_before / test3_after |
+
+### Testing procedure
+
+1. Open the project using `python build.py <block>`.
+2. Enter the required input values in the memory cells.
+3. Compile the program again.
+4. Run the program in VNMSim.
+5. Check the final value stored in Z.
+
+### Testing difficulties and corrections
+
+One possible difficulty was making sure that the jump addresses pointed to the correct instructions. The loop uses JMP to return to its beginning and JMZ to exit when the counter reaches zero.
+
+Another thing that needed attention was integer division. The modulo calculation only works correctly when DIV returns the integer quotient. This was checked during testing.
+
+When integrating the block into the complete program, the jump addresses may need to be adjusted depending on the instructions placed before it.
+
+---
+
+## Declaration of use of AI tools
+
+**Acknowledgement of AI use:** Yes
+
+**AI tools used:** Claude 
+
+**Purpose:** To understand the RSA decryption algorithm, review the program logic, receive suggestions for possible improvements, identify edge cases and prepare test cases. The suggested logic and results were checked using VNMSim.
+
+**Shared session:** NONE

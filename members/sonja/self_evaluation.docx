@@ -1,0 +1,80 @@
+# Self-Evaluation — Sonya st96717
+
+My part: RSA Decryption — Modular Exponentiation (lines 0–21 in the standalone block)
+
+---
+
+## Originality — 4/5
+
+**How unique was our chosen problem?**
+
+Our team chose to implement a complete RSA cycle, including key generation, encryption and decryption. This was an interesting application of VNMSim because it required implementing a real cryptographic algorithm using very limited instructions.
+
+**Did the LLM collaboration lead to more creative solutions?**
+
+Claude helped me understand how modular exponentiation could be implemented using repeated multiplication and a loop instead of a built-in power operation.
+
+**What makes our solution stand out?**
+
+My part implements RSA decryption using only basic arithmetic instructions, a counter and conditional jumps. The modulo operation is calculated manually instead of using a dedicated instruction.
+
+---
+
+## Complexity — 4/5
+
+**How challenging was the problem within VNMSim constraints?**
+
+The main challenge was implementing modular exponentiation with only one accumulator and a limited instruction set. I had to use temporary memory cells to store intermediate results, create a loop using a counter, and calculate the remainder manually.
+
+**Did LLM assistance allow us to tackle a more complex problem?**
+
+Yes. Claude helped explain the mathematical logic behind RSA decryption and showed how the individual operations could work together to calculate the final result.
+
+**How did the collaboration enhance my understanding of VNMSim?**
+
+I learned how to use JMZ and JMP to control a loop, how to preserve intermediate values in memory cells, and how integer division can be used to calculate modulo.
+
+---
+
+## Solution Quality — 4/5
+
+**Efficiency and effectiveness of the final program**
+
+My decryption block contains 22 instructions. It calculates Z = C^D mod N by repeating multiplication and reducing the result modulo N after every iteration.
+
+The main demonstration example uses C = 26, D = 7 and N = 33, with the expected result Z = 5.
+
+**How did LLM input improve the solution?**
+
+Claude helped me review the calculations, understand the purpose of each temporary memory cell and identify additional test cases.
+
+**What could be optimized further?**
+
+The program could be improved by reducing unnecessary instructions and checking additional input combinations. The jump addresses would also need to be updated carefully if the block were modified or integrated into the complete program.
+
+---
+
+## LLM Co-development Skills — 3/5
+
+**How effectively did I use the LLM as a co-developer?**
+
+I used Claude to understand the assignment, review the program and suggest improvements. I have to admit that AI wrote most of the initial code, so my main contribution was understanding its logic, checking the calculations and testing the program in VNMSim.
+
+**Did I keep critical thinking?**
+
+Yes. I did not automatically accept every suggestion. For example, Claude suggested removing an apparently redundant LOD K2 instruction. However, this instruction was also used when returning to the loop, so changing it required adjusting the jump destination as well.
+
+**Which co-development strategies worked best?**
+
+Asking Claude to explain individual instructions, review the existing code instead of rewriting everything, and provide test cases worked best for me.
+
+**What would I do differently next time?**
+
+I would try to write more of the code myself before asking the LLM for help. I would also test smaller parts of the program separately and keep track of changes during development.
+
+---
+
+## Next steps
+
+- Test the decryption block with additional values of C, D and N.
+- Review the final integrated program and update jump addresses if necessary.
